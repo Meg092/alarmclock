@@ -11,8 +11,8 @@ class AlarmClockProjectView extends GetView<AlarmClockProjectLogic> {
     return Scaffold(
       body: Center(
         child: Obx(
-          () => controller.lxksu.value
-              ? const CircularProgressIndicator(color: Colors.blueAccent)
+          () => controller.oqulyv.value
+              ? const CircularProgressIndicator(color: Colors.white)
               : buildError(),
         ),
       ),
@@ -26,7 +26,7 @@ class AlarmClockProjectView extends GetView<AlarmClockProjectLogic> {
         children: [
           IconButton(
             onPressed: () {
-              controller.enorilyb();
+              controller.vutl();
             },
             icon: const Icon(
               Icons.restart_alt,

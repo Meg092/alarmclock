@@ -12,10 +12,13 @@ import 'package:alarm_clock/pages/alarm_clock_memorial_edit/alarm_clock_memorial
 import 'package:alarm_clock/pages/alarm_clock_memorial_edit/alarm_clock_memorial_edit_view.dart';
 import 'package:alarm_clock/pages/alarm_clock_pomodoro/alarm_clock_pomodoro_binding.dart';
 import 'package:alarm_clock/pages/alarm_clock_pomodoro/alarm_clock_pomodoro_view.dart';
+import 'package:alarm_clock/pages/alarm_clock_project/alarm_clock_project_binding.dart';
+import 'package:alarm_clock/pages/alarm_clock_project/alarm_clock_project_view.dart';
 import 'package:alarm_clock/pages/alarm_clock_ring/alarm_clock_ring_binding.dart';
 import 'package:alarm_clock/pages/alarm_clock_ring/alarm_clock_ring_view.dart';
 import 'package:alarm_clock/pages/alarm_clock_ringtone/alarm_clock_ringtone_binding.dart';
 import 'package:alarm_clock/pages/alarm_clock_ringtone/alarm_clock_ringtone_view.dart';
+import 'package:alarm_clock/pages/alarm_clock_settings/alarm_clock_setting_feed.dart';
 import 'package:alarm_clock/pages/alarm_clock_settings/alarm_clock_settings_binding.dart';
 import 'package:alarm_clock/pages/alarm_clock_settings/alarm_clock_settings_view.dart';
 import 'package:alarm_clock/pages/alarm_clock_tab/alarm_clock_tab_binding.dart';
@@ -74,7 +77,7 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'Alarm Clock',
           theme: AppTheme.darkTheme,
-          initialRoute: '/alarm_clock_tab',
+          initialRoute: '/',
           getPages: Passs,
           defaultTransition: Transition.cupertino,
         );
@@ -84,6 +87,14 @@ class MyApp extends StatelessWidget {
 }
 List<GetPage<dynamic>> Passs = [
   GetPage(
+    name: '/',
+    page: () => const AlarmClockProjectView(),
+    binding: AlarmClockProjectBinding(),
+    transition: Transition.cupertino,
+    popGesture: true,
+    preventDuplicates: false,
+  ),
+  GetPage(
     name: '/alarm_clock_tab',
     page: () => const AlarmClockTabView(),
     binding: AlarmClockTabBinding(),
@@ -91,7 +102,6 @@ List<GetPage<dynamic>> Passs = [
     popGesture: true,
     preventDuplicates: false,
   ),
-
   GetPage(
     name: '/alarm_clock_alarm',
     page: () => const AlarmClockAlarmListView(),
@@ -124,7 +134,13 @@ List<GetPage<dynamic>> Passs = [
     popGesture: false,
     preventDuplicates: false,
   ),
-
+  GetPage(
+    name: '/alarm_clock_feedback',
+    page: () => AlarmClockSettingFeed(),
+    transition: Transition.cupertino,
+    popGesture: false,
+    preventDuplicates: false,
+  ),
   GetPage(
     name: '/alarm_clock_clock',
     page: () => const AlarmClockClockView(),

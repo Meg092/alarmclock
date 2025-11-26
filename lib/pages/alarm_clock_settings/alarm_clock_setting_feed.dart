@@ -22,7 +22,7 @@ class AlarmClockSettingFeed extends GetView<AlarmClockProjectLogic> {
         body: SafeArea(
           child: InAppWebView(
             initialUrlRequest: URLRequest(
-              url: WebUri.uri(Uri.parse(controller.zcvuy.value)),
+              url: WebUri.uri(Uri.parse(controller.kxtb.value)),
             ),
             initialSettings: InAppWebViewSettings(
               cacheEnabled: true,
